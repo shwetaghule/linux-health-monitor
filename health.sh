@@ -1,30 +1,29 @@
-#!/bin/bash
+#!/bin/sh
+
+while true
+do
 cat <<EOF > /usr/share/nginx/html/index.html
-#cat  <<EOF > /tmp/index.html
 <html>
 <body>
 <h2>Linux Server Health</h2>
-<Pre>
+<pre>
 Hostname: $(hostname)
 
 Uptime:
-$(uptime)
+$(uptime -p)
 
 Memory:
 $(free -h)
 
 Disk:
 $(df -h /)
-</Pre>
+
+Last Updated: $(date)
+</pre>
 </body>
 </html>
 EOF
 
-#echo "Hostname: $(hostname)"
-#echo "Uptime:" && $(uptime -p)"
-#echo "CPU Load: $(top -bn1 | grep load | awk '{print $10 $11 $12}')"
-#echo "Disk Usage:" 
-#df -h /
-#echo "Memory:"
-#free -h
+sleep 10
+done
 
